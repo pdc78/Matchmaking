@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Matchmaking.Application/Matchmaking.Application.csproj" />
+  <Project Path="Matchmaking.Domain/Matchmaking.Domain.csproj" />
+  <Project Path="Matchmaking.Infrastructure/Matchmaking.Infrastructure.csproj" />
+  <Project Path="Matchmaking.Api/Matchmaking.Api.csproj" />
+</Solution>

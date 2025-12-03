@@ -1,0 +1,41 @@
+@MatchmakingSolution_HostAddress = https://localhost:44354
+
+### ----------------------------
+### GET all match requests
+### ----------------------------
+GET {{MatchmakingSolution_HostAddress}}/api/matchrequest/all
+Accept: application/json
+
+###
+
+### ----------------------------
+### GET all pending match requests
+### ----------------------------
+GET {{MatchmakingSolution_HostAddress}}/api/matchrequest/pending
+Accept: application/json
+
+###
+
+### ----------------------------
+### POST a new match request
+### ----------------------------
+POST {{MatchmakingSolution_HostAddress}}/api/matchrequest
+Content-Type: application/json
+
+{
+  "hostId": "11111111-aaaa-1111-aaaa-111111111111",
+  "courtId": "22222222-bbbb-2222-bbbb-222222222222",
+  "date": "2025-12-10T18:00:00Z",
+  "startTime": "18:00:00",
+  "duration": "01:00:00",
+  "neededPlayers": 3,
+  "status": 0
+}
+
+###
+
+### ----------------------------
+### Verify the match request was added
+### ----------------------------
+GET {{MatchmakingSolution_HostAddress}}/api/matchrequest/all
+Accept: application/json

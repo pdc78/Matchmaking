@@ -1,0 +1,51 @@
+@MatchmakingSolution_HostAddress = https://localhost:44354
+
+### ----------------------------
+### Seeded Courts
+### ----------------------------
+
+# Court 1
+@Court1Id = 11111111-aaaa-1111-aaaa-111111111111
+
+# Court 2
+@Court2Id = 22222222-bbbb-2222-bbbb-222222222222
+
+# Court 3
+@Court3Id = 33333333-cccc-3333-cccc-333333333333
+
+### ----------------------------
+### Courts API Examples
+### ----------------------------
+
+# Get all courts
+GET {{MatchmakingSolution_HostAddress}}/api/court
+Accept: application/json
+
+###
+
+# Get Court 1 by Id
+GET {{MatchmakingSolution_HostAddress}}/api/court/{{Court1Id}}
+Accept: application/json
+
+###
+
+# Get Court 2 by Id
+GET {{MatchmakingSolution_HostAddress}}/api/court/{{Court2Id}}
+Accept: application/json
+
+###
+
+# Create a new court
+POST {{MatchmakingSolution_HostAddress}}/api/court
+Content-Type: application/json
+
+{
+  "name": "Padel Court 4",
+  "location": "Riverside"
+}
+
+###
+
+# Get all courts again to see the new one added
+GET {{MatchmakingSolution_HostAddress}}/api/court
+Accept: application/json

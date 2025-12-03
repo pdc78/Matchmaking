@@ -1,0 +1,61 @@
+﻿@MatchmakingSolution_HostAddress = https://localhost:44354
+
+### ----------------------------
+### Seeded Users
+### ----------------------------
+
+# Alice
+@AliceId = 11111111-1111-1111-1111-111111111111
+
+# Bob
+@BobId = 22222222-2222-2222-2222-222222222222
+
+# Charlie
+@CharlieId = 33333333-3333-3333-3333-333333333333
+
+# David
+@DavidId = 44444444-4444-4444-4444-444444444444
+
+### ----------------------------
+### Users API Examples
+### ----------------------------
+
+# Get all users
+GET {{MatchmakingSolution_HostAddress}}/api/user
+Accept: application/json
+
+###
+
+# Get Alice by Id
+GET {{MatchmakingSolution_HostAddress}}/api/user/{{AliceId}}
+Accept: application/json
+
+###
+
+# Get Bob by Id
+GET {{MatchmakingSolution_HostAddress}}/api/user/{{BobId}}
+Accept: application/json
+
+###
+
+# Create a new user
+POST {{MatchmakingSolution_HostAddress}}/api/user
+Content-Type: application/json
+
+{
+  "name": "Eve"
+}
+
+###
+
+# Get all users again to see Eve added
+GET {{MatchmakingSolution_HostAddress}}/api/user
+Accept: application/json
+
+###
+
+# Example workflow:
+# 1. GET all users → returns seeded users Alice, Bob, Charlie, David
+# 2. Pick one user ID from the response → replace {{userId}} in GET by Id
+# 3. POST a new user → "Eve" will be added
+# 4. GET all users again → see all users including Eve
